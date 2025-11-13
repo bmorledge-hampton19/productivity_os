@@ -1,0 +1,112 @@
+[gd_scene load_steps=11 format=3 uid="uid://dxrll5evv5u2w"]
+
+[ext_resource type="Texture2D" uid="uid://btl50o40oq37g" path="res://graphics/window.png" id="1_p4wmh"]
+[ext_resource type="Script" uid="uid://dfgi22xxebbj2" path="res://scripts/OSWindow.gd" id="2_8a6f6"]
+[ext_resource type="PackedScene" uid="uid://duthw360bji3n" path="res://scenes/windows/level_up_popup.tscn" id="3_hqsm1"]
+[ext_resource type="Script" uid="uid://b02ouy2oryjdn" path="res://scripts/shop/shop.gd" id="4_kgclt"]
+[ext_resource type="PackedScene" uid="uid://diqvvjqf343fe" path="res://scenes/windows/shop/purchasable.tscn" id="5_kgclt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y1hri"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8qbkj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_812wn"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fqhr6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_o3v7a"]
+
+[node name="OSWindow" type="NinePatchRect" node_paths=PackedStringArray("focus_region", "header", "xp_bar", "content") groups=["Window"]]
+physics_interpolation_mode = 0
+offset_left = 258.0
+offset_top = 193.0
+offset_right = 498.0
+offset_bottom = 357.0
+pivot_offset = Vector2(120, 0)
+texture = ExtResource("1_p4wmh")
+region_rect = Rect2(8, 8, 240, 240)
+patch_margin_left = 24
+patch_margin_top = 24
+patch_margin_right = 24
+patch_margin_bottom = 24
+script = ExtResource("2_8a6f6")
+focus_region = NodePath("FocusRegion")
+header = NodePath("Header")
+xp_bar = NodePath("XPBar")
+content = NodePath("Shop")
+upgrade_prefab = ExtResource("3_hqsm1")
+id = 300
+
+[node name="FocusRegion" type="Button" parent="."]
+layout_mode = 0
+offset_right = 240.0
+offset_bottom = 164.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_y1hri")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_8qbkj")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_812wn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_fqhr6")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_o3v7a")
+
+[node name="Header" type="Button" parent="."]
+layout_mode = 0
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 242.0
+offset_bottom = 30.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_y1hri")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_8qbkj")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_812wn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_fqhr6")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_o3v7a")
+
+[node name="XPBar" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.49747366, 0.49747366, 0.49747366, 1)
+
+[node name="Shop" type="Sprite2D" parent="." node_paths=PackedStringArray("purchasable_container", "progress_bar")]
+position = Vector2(120, 88)
+region_enabled = true
+region_rect = Rect2(0, 0, 216, 128)
+script = ExtResource("4_kgclt")
+purchasable_container = NodePath("GridContainer")
+purchasable_prefab = ExtResource("5_kgclt")
+max_purchasables = 2
+progress_bar = NodePath("ProgressBarOutline/ProgressBar")
+refresh_time = 30.0
+metadata/_custom_type_script = "uid://b02ouy2oryjdn"
+
+[node name="GridContainer" type="GridContainer" parent="Shop"]
+offset_left = -100.0
+offset_top = -60.0
+offset_right = 100.0
+offset_bottom = 36.0
+mouse_filter = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="ProgressBarOutline" type="NinePatchRect" parent="Shop"]
+custom_minimum_size = Vector2(0, 16)
+offset_left = -104.0
+offset_top = 44.0
+offset_right = 104.0
+offset_bottom = 60.0
+texture = ExtResource("1_p4wmh")
+region_rect = Rect2(276, 272, 216, 12)
+patch_margin_left = 4
+patch_margin_top = 6
+patch_margin_right = 4
+patch_margin_bottom = 6
+
+[node name="ProgressBar" type="ColorRect" parent="Shop/ProgressBarOutline"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 204.0
+offset_bottom = 12.0
+color = Color(0.38928655, 0.38928664, 0.38928658, 1)

@@ -1,0 +1,108 @@
+[gd_scene load_steps=12 format=3 uid="uid://c8b37g11uj87c"]
+
+[ext_resource type="Texture2D" uid="uid://btl50o40oq37g" path="res://graphics/window.png" id="1_muuyq"]
+[ext_resource type="Script" uid="uid://dfgi22xxebbj2" path="res://scripts/OSWindow.gd" id="2_1vmyg"]
+[ext_resource type="PackedScene" uid="uid://duthw360bji3n" path="res://scenes/windows/level_up_popup.tscn" id="3_1vmyg"]
+[ext_resource type="Texture2D" uid="uid://c3f16dpi4vmjx" path="res://graphics/button.png" id="3_6k2eq"]
+[ext_resource type="Script" uid="uid://dvppco04qfbsu" path="res://scripts/button/OSButton.gd" id="4_5cerk"]
+[ext_resource type="BitMap" uid="uid://dppx8nbrwdaf0" path="res://graphics/button_click_mask.png" id="5_yxe0g"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y1hri"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8qbkj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_812wn"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fqhr6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_o3v7a"]
+
+[node name="OSWindow" type="NinePatchRect" node_paths=PackedStringArray("focus_region", "header", "xp_bar", "content") groups=["Window"]]
+physics_interpolation_mode = 0
+offset_left = 258.0
+offset_top = 193.0
+offset_right = 538.0
+offset_bottom = 485.0
+pivot_offset = Vector2(140, 0)
+texture = ExtResource("1_muuyq")
+region_rect = Rect2(8, 8, 240, 240)
+patch_margin_left = 24
+patch_margin_top = 24
+patch_margin_right = 24
+patch_margin_bottom = 24
+script = ExtResource("2_1vmyg")
+focus_region = NodePath("FocusRegion")
+header = NodePath("Header")
+xp_bar = NodePath("XPBar")
+content = NodePath("OSButton")
+upgrade_prefab = ExtResource("3_1vmyg")
+id = 400
+
+[node name="FocusRegion" type="Button" parent="."]
+layout_mode = 0
+offset_right = 280.0
+offset_bottom = 292.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_y1hri")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_8qbkj")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_812wn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_fqhr6")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_o3v7a")
+
+[node name="Header" type="Button" parent="."]
+layout_mode = 0
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 282.0
+offset_bottom = 30.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_y1hri")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_8qbkj")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_812wn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_fqhr6")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_o3v7a")
+
+[node name="XPBar" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.49747366, 0.49747366, 0.49747366, 1)
+
+[node name="OSButton" type="Sprite2D" parent="." node_paths=PackedStringArray("button_label", "button_button", "progress_bar")]
+position = Vector2(140, 152)
+texture = ExtResource("3_6k2eq")
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 256)
+script = ExtResource("4_5cerk")
+button_label = NodePath("Label")
+button_button = NodePath("ButtonButton")
+progress_bar = NodePath("ProgressBar")
+progress_fill_rate = 0.2
+income_modifier = 2.5
+xp_modifier = 10
+
+[node name="Label" type="Label" parent="OSButton"]
+offset_left = -108.0
+offset_top = -64.0
+offset_right = 84.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "PROFIT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonButton" type="TextureButton" parent="OSButton"]
+offset_left = -128.0
+offset_top = -128.0
+offset_right = 128.0
+offset_bottom = 128.0
+texture_click_mask = ExtResource("5_yxe0g")
+
+[node name="ProgressBar" type="ColorRect" parent="OSButton"]
+offset_left = 100.0
+offset_top = 112.0
+offset_right = 116.0
+offset_bottom = 112.0
+color = Color(0.49747366, 0.49747366, 0.49747366, 1)

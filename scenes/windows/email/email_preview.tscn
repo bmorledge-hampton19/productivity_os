@@ -1,0 +1,76 @@
+[gd_scene load_steps=11 format=3 uid="uid://ovmp8yct6bim"]
+
+[ext_resource type="Script" uid="uid://xn4vkrvcuprl" path="res://scripts/email/EmailPreview.gd" id="1_2nxd1"]
+[ext_resource type="Texture2D" uid="uid://chrwavph1vqga" path="res://graphics/email_icons.png" id="1_o7i86"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4sw7r"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sk26n"]
+bg_color = Color(0.5137255, 0.5137255, 0.5137255, 0.5019608)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1t0dr"]
+bg_color = Color(0.6, 0.6, 0.6, 0.5019608)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dnph8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g5j5m"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wt2ru"]
+resource_local_to_scene = true
+atlas = ExtResource("1_o7i86")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fj1cj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0iby7"]
+atlas = ExtResource("1_o7i86")
+region = Rect2(0, 32, 32, 32)
+
+[node name="Email" type="Button" node_paths=PackedStringArray("read_icon", "subject", "trash_button", "trash_icon")]
+custom_minimum_size = Vector2(376, 40)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_4sw7r")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_sk26n")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1t0dr")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_dnph8")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_g5j5m")
+script = ExtResource("1_2nxd1")
+read_icon = NodePath("HBoxContainer/ReadIcon")
+subject = NodePath("HBoxContainer/Label")
+trash_button = NodePath("HBoxContainer/TrashButton")
+trash_icon = NodePath("HBoxContainer/TrashButton/TrashIcon")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 82.0
+offset_bottom = 36.0
+theme_override_constants/separation = 2
+
+[node name="ReadIcon" type="TextureRect" parent="HBoxContainer"]
+layout_mode = 2
+texture = SubResource("AtlasTexture_wt2ru")
+
+[node name="Label" type="Label" parent="HBoxContainer"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Subject header goes here"
+vertical_alignment = 1
+text_overrun_behavior = 1
+
+[node name="TrashButton" type="Button" parent="HBoxContainer"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_fj1cj")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_sk26n")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1t0dr")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_dnph8")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_g5j5m")
+
+[node name="TrashIcon" type="TextureRect" parent="HBoxContainer/TrashButton"]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("AtlasTexture_0iby7")

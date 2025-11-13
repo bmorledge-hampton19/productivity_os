@@ -1,0 +1,16 @@
+[remap]
+
+importer="bitmap"
+type="BitMap"
+uid="uid://dppx8nbrwdaf0"
+path="res://.godot/imported/button_click_mask.png-08c870ef2217c851ac799555c00fb6e7.res"
+
+[deps]
+
+source_file="res://graphics/button_click_mask.png"
+dest_files=["res://.godot/imported/button_click_mask.png-08c870ef2217c851ac799555c00fb6e7.res"]
+
+[params]
+
+create_from=0
+threshold=0.5

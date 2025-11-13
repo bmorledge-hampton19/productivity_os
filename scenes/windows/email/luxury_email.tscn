@@ -1,0 +1,306 @@
+[gd_scene load_steps=29 format=3 uid="uid://b0u5qathpbwpp"]
+
+[ext_resource type="Shader" uid="uid://bfj5rogaymsyb" path="res://shaders/radial_rainbow.gdshader" id="1_gwb3p"]
+[ext_resource type="Texture2D" uid="uid://btl50o40oq37g" path="res://graphics/window.png" id="2_1wuu1"]
+[ext_resource type="Script" uid="uid://dfgi22xxebbj2" path="res://scripts/OSWindow.gd" id="3_f2nq3"]
+[ext_resource type="PackedScene" uid="uid://duthw360bji3n" path="res://scenes/windows/level_up_popup.tscn" id="4_3esqq"]
+[ext_resource type="Shader" uid="uid://c6ajbhc53l37l" path="res://shaders/green_gradient.gdshader" id="5_4desn"]
+[ext_resource type="Shader" uid="uid://c87nw8d1jr1r8" path="res://shaders/rainbow_xp.gdshader" id="6_rwpc6"]
+[ext_resource type="Script" uid="uid://dq3xe61hdtujs" path="res://scripts/email/email.gd" id="7_jqi2p"]
+[ext_resource type="PackedScene" uid="uid://ovmp8yct6bim" path="res://scenes/windows/email/email_preview.tscn" id="8_k8rwp"]
+[ext_resource type="Texture2D" uid="uid://co7p2f5e0qhq3" path="res://graphics/email_watermark.png" id="9_71wrw"]
+[ext_resource type="PackedScene" uid="uid://cq2nfa0hnwmu" path="res://scenes/windows/email/email_button.tscn" id="9_k8rwp"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_auhf4"]
+resource_local_to_scene = true
+shader = ExtResource("1_gwb3p")
+shader_parameter/speed = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lwta5"]
+shader = ExtResource("5_4desn")
+shader_parameter/speed = 1.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y1hri"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8qbkj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_812wn"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fqhr6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_o3v7a"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ytdnn"]
+resource_local_to_scene = true
+shader = ExtResource("6_rwpc6")
+shader_parameter/xp = 1.0
+shader_parameter/speed = 0.25
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ta3qy"]
+atlas = ExtResource("9_71wrw")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_in4qc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d5fks"]
+bg_color = Color(0.5137255, 0.5137255, 0.5137255, 0.5019608)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ssqup"]
+bg_color = Color(0.6, 0.6, 0.6, 0.5019608)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ccbfr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bcg8h"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_i1318"]
+load_path = "res://.godot/imported/email_icons.png-a69b36081a5367c05be71a488b8c754d.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yjfmh"]
+atlas = SubResource("CompressedTexture2D_i1318")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jqi2p"]
+bg_color = Color(0.90359825, 0.90359825, 0.9035982, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.4509804, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_bottom = 2.0
+shadow_size = 4
+shadow_offset = Vector2(-2, 2)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_i2ujw"]
+
+[node name="OSWindow" type="NinePatchRect" node_paths=PackedStringArray("focus_region", "header", "xp_bar", "content", "filling", "xp_bar_outline") groups=["Window"]]
+physics_interpolation_mode = 0
+material = SubResource("ShaderMaterial_auhf4")
+offset_left = 258.0
+offset_top = 193.0
+offset_right = 666.0
+offset_bottom = 485.0
+pivot_offset = Vector2(204, 0)
+texture = ExtResource("2_1wuu1")
+region_rect = Rect2(8, 264, 240, 240)
+patch_margin_left = 24
+patch_margin_top = 24
+patch_margin_right = 24
+patch_margin_bottom = 24
+script = ExtResource("3_f2nq3")
+focus_region = NodePath("FocusRegion")
+header = NodePath("Header")
+xp_bar = NodePath("XPBar")
+content = NodePath("Email")
+filling = NodePath("Filling")
+xp_bar_outline = NodePath("XPBarOutline")
+upgrade_prefab = ExtResource("4_3esqq")
+id = 120
+
+[node name="Filling" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_lwta5")
+layout_mode = 0
+offset_left = 12.0
+offset_top = 24.0
+offset_right = 396.0
+offset_bottom = 280.0
+
+[node name="FocusRegion" type="Button" parent="."]
+layout_mode = 0
+offset_right = 408.0
+offset_bottom = 292.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_y1hri")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_8qbkj")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_812wn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_fqhr6")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_o3v7a")
+
+[node name="Header" type="Button" parent="."]
+layout_mode = 0
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 410.0
+offset_bottom = 30.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_y1hri")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_8qbkj")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_812wn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_fqhr6")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_o3v7a")
+
+[node name="XPBarOutline" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 396.0
+offset_bottom = 20.0
+texture = ExtResource("2_1wuu1")
+region_rect = Rect2(276, 272, 216, 12)
+patch_margin_left = 4
+patch_margin_top = 6
+patch_margin_right = 4
+patch_margin_bottom = 6
+
+[node name="XPBar" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_ytdnn")
+layout_mode = 0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+
+[node name="Email" type="Sprite2D" parent="." node_paths=PackedStringArray("inbox_control", "inbox_scroll_container", "inbox", "message_viewer_control", "back_button", "message_view", "message_scroll_container", "email_buttons_container")]
+position = Vector2(204, 152)
+region_enabled = true
+region_rect = Rect2(0, 0, 384, 256)
+script = ExtResource("7_jqi2p")
+inbox_control = NodePath("Inbox")
+inbox_scroll_container = NodePath("Inbox/ScrollContainer")
+inbox = NodePath("Inbox/ScrollContainer/VBoxContainer")
+email_preview_prefab = ExtResource("8_k8rwp")
+message_viewer_control = NodePath("MessageViewer")
+back_button = NodePath("MessageViewer/BackButton")
+message_view = NodePath("MessageViewer/Panel/ScrollContainer/VBoxContainer/MarginContainer/Label")
+message_scroll_container = NodePath("MessageViewer/Panel/ScrollContainer")
+email_buttons_container = NodePath("MessageViewer/Panel/ScrollContainer/VBoxContainer/MarginContainer2/EmailButtons")
+email_button_prefab = ExtResource("9_k8rwp")
+metadata/_custom_type_script = "uid://dq3xe61hdtujs"
+
+[node name="Inbox" type="Control" parent="Email"]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Watermark" type="TextureRect" parent="Email/Inbox"]
+modulate = Color(1, 1, 1, 0.5019608)
+layout_mode = 0
+offset_left = -126.0
+offset_top = -128.0
+offset_right = 130.0
+offset_bottom = 128.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_ta3qy")
+
+[node name="Label" type="Label" parent="Email/Inbox/Watermark"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 122.0
+offset_right = 240.0
+offset_bottom = 208.0
+theme_override_font_sizes/font_size = 36
+text = "#Productive"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Email/Inbox"]
+layout_mode = 0
+offset_left = -188.0
+offset_top = -124.0
+offset_right = 188.0
+offset_bottom = 124.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Email/Inbox/ScrollContainer"]
+layout_mode = 2
+theme_override_constants/separation = -4
+
+[node name="MessageViewer" type="Control" parent="Email"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -192.0
+offset_top = -128.0
+offset_right = 192.0
+offset_bottom = 128.0
+mouse_filter = 2
+
+[node name="BackButton" type="Button" parent="Email/MessageViewer"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 184.0
+offset_bottom = 36.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_in4qc")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_d5fks")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ssqup")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_ccbfr")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_bcg8h")
+
+[node name="Icon" type="TextureRect" parent="Email/MessageViewer/BackButton"]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_yjfmh")
+
+[node name="Label" type="Label" parent="Email/MessageViewer/BackButton"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 0
+offset_left = 37.0
+offset_right = 337.0
+offset_bottom = 31.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "Back to Inbox"
+vertical_alignment = 1
+text_overrun_behavior = 1
+
+[node name="Panel" type="Panel" parent="Email/MessageViewer"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 40.0
+offset_right = 376.0
+offset_bottom = 248.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jqi2p")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Email/MessageViewer/Panel"]
+layout_mode = 0
+offset_right = 368.0
+offset_bottom = 209.0
+theme_override_styles/focus = SubResource("StyleBoxEmpty_i2ujw")
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Email/MessageViewer/Panel/ScrollContainer"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Email/MessageViewer/Panel/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Label" type="Label" parent="Email/MessageViewer/Panel/ScrollContainer/VBoxContainer/MarginContainer"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = -4
+theme_override_font_sizes/font_size = 28
+text = "This is Text and more text and more text and more text
+and more text
+and
+more
+text
+and
+more
+text
+and
+more"
+autowrap_mode = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="Email/MessageViewer/Panel/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_bottom = 12
+
+[node name="EmailButtons" type="HBoxContainer" parent="Email/MessageViewer/Panel/ScrollContainer/VBoxContainer/MarginContainer2"]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1

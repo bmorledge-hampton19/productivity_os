@@ -1,0 +1,67 @@
+[gd_scene load_steps=10 format=3 uid="uid://duthw360bji3n"]
+
+[ext_resource type="Shader" uid="uid://bn8s7x1ffyny" path="res://shaders/rainbow_offer.gdshader" id="1_uqrxw"]
+[ext_resource type="Texture2D" uid="uid://iw5i077qh0r3" path="res://graphics/upgrade_popup.png" id="2_77npt"]
+[ext_resource type="Script" uid="uid://6fwen77jm22v" path="res://scripts/LevelUpPopup.gd" id="3_4p5i5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5cerk"]
+resource_local_to_scene = true
+shader = ExtResource("1_uqrxw")
+shader_parameter/speed = 0.2000000095
+shader_parameter/active = false
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6k2eq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5cerk"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yxe0g"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_55e5q"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_i1k8a"]
+
+[node name="LevelUpPopup" type="Sprite2D" node_paths=PackedStringArray("text", "money_label", "button")]
+z_index = -1
+material = SubResource("ShaderMaterial_5cerk")
+texture = ExtResource("2_77npt")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 128)
+script = ExtResource("3_4p5i5")
+text = NodePath("Text")
+money_label = NodePath("Money")
+button = NodePath("Button")
+
+[node name="Text" type="Label" parent="."]
+offset_left = -56.0
+offset_top = -48.0
+offset_right = 56.0
+offset_bottom = -4.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 40
+text = "PRO"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Money" type="Label" parent="."]
+offset_left = -56.0
+offset_top = -3.0
+offset_right = 56.0
+offset_bottom = 32.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 36
+text = "$9999.99"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="."]
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_6k2eq")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_5cerk")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_yxe0g")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_55e5q")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_i1k8a")

@@ -1,0 +1,106 @@
+[gd_scene load_steps=15 format=3 uid="uid://d0fm47fha24vl"]
+
+[ext_resource type="Texture2D" uid="uid://btl50o40oq37g" path="res://graphics/window.png" id="1_au7mg"]
+[ext_resource type="Shader" uid="uid://bfj5rogaymsyb" path="res://shaders/radial_rainbow.gdshader" id="1_xs8ed"]
+[ext_resource type="Script" uid="uid://dfgi22xxebbj2" path="res://scripts/OSWindow.gd" id="2_xs8ed"]
+[ext_resource type="Shader" uid="uid://c6ajbhc53l37l" path="res://shaders/green_gradient.gdshader" id="4_auhf4"]
+[ext_resource type="PackedScene" uid="uid://duthw360bji3n" path="res://scenes/windows/level_up_popup.tscn" id="4_ytdnn"]
+[ext_resource type="Shader" uid="uid://c87nw8d1jr1r8" path="res://shaders/rainbow_xp.gdshader" id="5_lwta5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_auhf4"]
+resource_local_to_scene = true
+shader = ExtResource("1_xs8ed")
+shader_parameter/speed = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lwta5"]
+shader = ExtResource("4_auhf4")
+shader_parameter/speed = 1.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y1hri"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8qbkj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_812wn"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fqhr6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_o3v7a"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ytdnn"]
+resource_local_to_scene = true
+shader = ExtResource("5_lwta5")
+shader_parameter/xp = 1.0
+shader_parameter/speed = 0.25
+
+[node name="OSWindow" type="NinePatchRect" node_paths=PackedStringArray("focus_region", "header", "xp_bar", "filling", "xp_bar_outline") groups=["Window"]]
+physics_interpolation_mode = 0
+material = SubResource("ShaderMaterial_auhf4")
+offset_left = 258.0
+offset_top = 193.0
+offset_right = 538.0
+offset_bottom = 485.0
+texture = ExtResource("1_au7mg")
+region_rect = Rect2(8, 264, 240, 240)
+patch_margin_left = 24
+patch_margin_top = 24
+patch_margin_right = 24
+patch_margin_bottom = 24
+script = ExtResource("2_xs8ed")
+focus_region = NodePath("FocusRegion")
+header = NodePath("Header")
+xp_bar = NodePath("XPBar")
+filling = NodePath("Filling")
+xp_bar_outline = NodePath("XPBarOutline")
+upgrade_prefab = ExtResource("4_ytdnn")
+
+[node name="Filling" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_lwta5")
+layout_mode = 0
+offset_left = 12.0
+offset_top = 24.0
+offset_right = 268.0
+offset_bottom = 280.0
+
+[node name="FocusRegion" type="Button" parent="."]
+layout_mode = 0
+offset_right = 280.0
+offset_bottom = 292.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_y1hri")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_8qbkj")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_812wn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_fqhr6")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_o3v7a")
+
+[node name="Header" type="Button" parent="."]
+layout_mode = 0
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 282.0
+offset_bottom = 28.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_y1hri")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_8qbkj")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_812wn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_fqhr6")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_o3v7a")
+
+[node name="XPBarOutline" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 268.0
+offset_bottom = 20.0
+texture = ExtResource("1_au7mg")
+region_rect = Rect2(276, 272, 216, 12)
+patch_margin_left = 4
+patch_margin_top = 6
+patch_margin_right = 4
+patch_margin_bottom = 6
+
+[node name="XPBar" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_ytdnn")
+layout_mode = 0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2

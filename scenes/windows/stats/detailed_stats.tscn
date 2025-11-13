@@ -1,0 +1,223 @@
+[gd_scene load_steps=10 format=3 uid="uid://cecxh7405xvgt"]
+
+[ext_resource type="Texture2D" uid="uid://btl50o40oq37g" path="res://graphics/window.png" id="1_oo2hc"]
+[ext_resource type="Script" uid="uid://dfgi22xxebbj2" path="res://scripts/OSWindow.gd" id="2_ccg51"]
+[ext_resource type="PackedScene" uid="uid://duthw360bji3n" path="res://scenes/windows/level_up_popup.tscn" id="3_xw0fh"]
+[ext_resource type="Script" uid="uid://qk6np3fwsg5x" path="res://scripts/stats/stats.gd" id="4_yuf14"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y1hri"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8qbkj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_812wn"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fqhr6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_o3v7a"]
+
+[node name="OSWindow" type="NinePatchRect" node_paths=PackedStringArray("focus_region", "header", "xp_bar", "content") groups=["Window"]]
+physics_interpolation_mode = 0
+offset_left = 258.0
+offset_top = 193.0
+offset_right = 794.0
+offset_bottom = 485.0
+pivot_offset = Vector2(268, 0)
+texture = ExtResource("1_oo2hc")
+region_rect = Rect2(264, 8, 240, 240)
+patch_margin_left = 24
+patch_margin_top = 24
+patch_margin_right = 24
+patch_margin_bottom = 24
+script = ExtResource("2_ccg51")
+focus_region = NodePath("FocusRegion")
+header = NodePath("Header")
+xp_bar = NodePath("XPBar")
+content = NodePath("Stats")
+upgrade_prefab = ExtResource("3_xw0fh")
+id = 210
+
+[node name="XPBar" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.3529412, 1, 0, 1)
+
+[node name="Stats" type="Sprite2D" parent="." node_paths=PackedStringArray("employee_number", "rank_name", "value_to_company", "next_quota", "deficit_header", "deficit_amount_label", "progress_bar", "seconds_remaining")]
+position = Vector2(268, 152)
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 256)
+script = ExtResource("4_yuf14")
+employee_number = NodePath("VBoxContainer/EmployeeInfo/EmployeeNumber")
+rank_name = NodePath("VBoxContainer/EmployeeInfo/Rank")
+value_to_company = NodePath("VBoxContainer/MoneyInfo/Value/Money")
+next_quota = NodePath("VBoxContainer/MoneyInfo/Quota/Money")
+deficit_header = NodePath("VBoxContainer/MoneyInfo/Deficit/Deficit")
+deficit_amount_label = NodePath("VBoxContainer/MoneyInfo/Deficit/Money")
+progress_bar = NodePath("VBoxContainer/TimeRemaining/XPBarOutline/ColorRect")
+seconds_remaining = NodePath("VBoxContainer/TimeRemaining/Text/Seconds")
+metadata/_custom_type_script = "uid://qk6np3fwsg5x"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Stats"]
+offset_left = -252.0
+offset_top = -124.0
+offset_right = 252.0
+offset_bottom = 124.0
+theme_override_constants/separation = 12
+
+[node name="EmployeeInfo" type="VBoxContainer" parent="Stats/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = -12
+
+[node name="EmployeeNumber" type="Label" parent="Stats/VBoxContainer/EmployeeInfo"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "Employee 24601:"
+vertical_alignment = 1
+
+[node name="Rank" type="Label" parent="Stats/VBoxContainer/EmployeeInfo"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "Assistant to the Regional Manager"
+vertical_alignment = 1
+
+[node name="MoneyInfo" type="VBoxContainer" parent="Stats/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = -8
+
+[node name="Value" type="HBoxContainer" parent="Stats/VBoxContainer/MoneyInfo"]
+layout_mode = 2
+
+[node name="ValueToCompany" type="Label" parent="Stats/VBoxContainer/MoneyInfo/Value"]
+custom_minimum_size = Vector2(304, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "Value to Company: "
+vertical_alignment = 1
+
+[node name="Money" type="Label" parent="Stats/VBoxContainer/MoneyInfo/Value"]
+modulate = Color(0, 0, 0, 1)
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "$420.69"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Quota" type="HBoxContainer" parent="Stats/VBoxContainer/MoneyInfo"]
+layout_mode = 2
+
+[node name="NextQuota" type="Label" parent="Stats/VBoxContainer/MoneyInfo/Quota"]
+custom_minimum_size = Vector2(304, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "Next Quota: "
+vertical_alignment = 1
+
+[node name="Money" type="Label" parent="Stats/VBoxContainer/MoneyInfo/Quota"]
+modulate = Color(0, 0, 0, 1)
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "$420.69"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Deficit" type="HBoxContainer" parent="Stats/VBoxContainer/MoneyInfo"]
+layout_mode = 2
+
+[node name="Deficit" type="Label" parent="Stats/VBoxContainer/MoneyInfo/Deficit"]
+custom_minimum_size = Vector2(304, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "Deficit:"
+vertical_alignment = 1
+
+[node name="Money" type="Label" parent="Stats/VBoxContainer/MoneyInfo/Deficit"]
+modulate = Color(0, 0, 0, 1)
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "$420.69"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="Stats/VBoxContainer/MoneyInfo/Deficit/Money"]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 0
+offset_left = 80.0
+offset_top = 2.0
+offset_right = 196.0
+offset_bottom = 6.0
+color = Color(0.2159017, 0.21590173, 0.2159017, 1)
+
+[node name="TimeRemaining" type="VBoxContainer" parent="Stats/VBoxContainer"]
+layout_mode = 2
+
+[node name="Text" type="HBoxContainer" parent="Stats/VBoxContainer/TimeRemaining"]
+layout_mode = 2
+
+[node name="TimeRemaining" type="Label" parent="Stats/VBoxContainer/TimeRemaining/Text"]
+custom_minimum_size = Vector2(304, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "Time Remaining:"
+vertical_alignment = 1
+
+[node name="Seconds" type="Label" parent="Stats/VBoxContainer/TimeRemaining/Text"]
+modulate = Color(0, 0, 0, 1)
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "60.0s"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="XPBarOutline" type="NinePatchRect" parent="Stats/VBoxContainer/TimeRemaining"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+texture = ExtResource("1_oo2hc")
+region_rect = Rect2(276, 272, 216, 12)
+patch_margin_left = 4
+patch_margin_top = 6
+patch_margin_right = 4
+patch_margin_bottom = 6
+
+[node name="ColorRect" type="ColorRect" parent="Stats/VBoxContainer/TimeRemaining/XPBarOutline"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 500.0
+offset_bottom = 12.0
+color = Color(0, 1, 0, 1)
+
+[node name="FocusRegion" type="Button" parent="."]
+layout_mode = 0
+offset_right = 536.0
+offset_bottom = 292.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_y1hri")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_8qbkj")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_812wn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_fqhr6")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_o3v7a")
+
+[node name="Header" type="Button" parent="."]
+layout_mode = 0
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 538.0
+offset_bottom = 30.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_y1hri")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_8qbkj")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_812wn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_fqhr6")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_o3v7a")

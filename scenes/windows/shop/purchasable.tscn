@@ -1,0 +1,71 @@
+[gd_scene load_steps=9 format=3 uid="uid://diqvvjqf343fe"]
+
+[ext_resource type="Texture2D" uid="uid://ckuslnhxfdrlb" path="res://graphics/taskbar_icons.png" id="1_dgt8b"]
+[ext_resource type="Script" uid="uid://bphsgf0e3x68u" path="res://scripts/shop/Purchasable.gd" id="1_pubhv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rc5js"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3o446"]
+bg_color = Color(0.5137255, 0.5137255, 0.5137255, 0.5019608)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2td1l"]
+bg_color = Color(0.6, 0.6, 0.6, 0.5019608)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_w6gkr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_65o7v"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kgclt"]
+atlas = ExtResource("1_dgt8b")
+region = Rect2(0, 0, 64, 64)
+
+[node name="Purchasable" type="Button" node_paths=PackedStringArray("sprite", "cost_label", "sold_label")]
+custom_minimum_size = Vector2(96, 96)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_rc5js")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_3o446")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2td1l")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_w6gkr")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_65o7v")
+script = ExtResource("1_pubhv")
+sprite = NodePath("Icon")
+cost_label = NodePath("Cost")
+sold_label = NodePath("Sold")
+
+[node name="Icon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_right = 80.0
+offset_bottom = 64.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_kgclt")
+
+[node name="Cost" type="Label" parent="."]
+layout_mode = 0
+offset_top = 64.0
+offset_right = 96.0
+offset_bottom = 96.0
+theme_override_colors/font_color = Color(0, 0.7137255, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 28
+text = "$420.69"
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 1
+
+[node name="Sold" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = -5.0
+offset_top = 38.0
+offset_right = 91.0
+offset_bottom = 84.0
+rotation = -0.5235988
+theme_override_colors/font_color = Color(0.85882354, 0.06666667, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 42
+text = "SOLD"
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 1

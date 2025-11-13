@@ -1,0 +1,154 @@
+[gd_scene load_steps=17 format=3 uid="uid://c7b5d1v6dc6e1"]
+
+[ext_resource type="Shader" uid="uid://bfj5rogaymsyb" path="res://shaders/radial_rainbow.gdshader" id="1_6u0l6"]
+[ext_resource type="Texture2D" uid="uid://btl50o40oq37g" path="res://graphics/window.png" id="2_l70o7"]
+[ext_resource type="Script" uid="uid://dfgi22xxebbj2" path="res://scripts/OSWindow.gd" id="3_8ftx5"]
+[ext_resource type="PackedScene" uid="uid://duthw360bji3n" path="res://scenes/windows/level_up_popup.tscn" id="4_vudn5"]
+[ext_resource type="Shader" uid="uid://c6ajbhc53l37l" path="res://shaders/green_gradient.gdshader" id="5_lb50s"]
+[ext_resource type="Shader" uid="uid://c87nw8d1jr1r8" path="res://shaders/rainbow_xp.gdshader" id="6_lx26o"]
+[ext_resource type="Script" uid="uid://b02ouy2oryjdn" path="res://scripts/shop/shop.gd" id="7_l76g6"]
+[ext_resource type="PackedScene" uid="uid://diqvvjqf343fe" path="res://scenes/windows/shop/purchasable.tscn" id="8_muj46"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_auhf4"]
+resource_local_to_scene = true
+shader = ExtResource("1_6u0l6")
+shader_parameter/speed = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lwta5"]
+shader = ExtResource("5_lb50s")
+shader_parameter/speed = 1.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y1hri"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8qbkj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_812wn"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fqhr6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_o3v7a"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ytdnn"]
+resource_local_to_scene = true
+shader = ExtResource("6_lx26o")
+shader_parameter/xp = 1.0
+shader_parameter/speed = 0.25
+
+[node name="OSWindow" type="NinePatchRect" node_paths=PackedStringArray("focus_region", "header", "xp_bar", "content", "filling", "xp_bar_outline") groups=["Window"]]
+physics_interpolation_mode = 0
+material = SubResource("ShaderMaterial_auhf4")
+offset_left = 258.0
+offset_top = 193.0
+offset_right = 498.0
+offset_bottom = 461.0
+pivot_offset = Vector2(120, 0)
+texture = ExtResource("2_l70o7")
+region_rect = Rect2(8, 264, 240, 240)
+patch_margin_left = 24
+patch_margin_top = 24
+patch_margin_right = 24
+patch_margin_bottom = 24
+script = ExtResource("3_8ftx5")
+focus_region = NodePath("FocusRegion")
+header = NodePath("Header")
+xp_bar = NodePath("XPBar")
+content = NodePath("Shop")
+filling = NodePath("Filling")
+xp_bar_outline = NodePath("XPBarOutline")
+upgrade_prefab = ExtResource("4_vudn5")
+id = 320
+
+[node name="Filling" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_lwta5")
+layout_mode = 0
+offset_left = 12.0
+offset_top = 24.0
+offset_right = 228.0
+offset_bottom = 256.0
+
+[node name="FocusRegion" type="Button" parent="."]
+layout_mode = 0
+offset_right = 240.0
+offset_bottom = 268.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_y1hri")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_8qbkj")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_812wn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_fqhr6")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_o3v7a")
+
+[node name="Header" type="Button" parent="."]
+layout_mode = 0
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 242.0
+offset_bottom = 30.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_y1hri")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_8qbkj")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_812wn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_fqhr6")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_o3v7a")
+
+[node name="XPBarOutline" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 228.0
+offset_bottom = 20.0
+texture = ExtResource("2_l70o7")
+region_rect = Rect2(276, 272, 216, 12)
+patch_margin_left = 4
+patch_margin_top = 6
+patch_margin_right = 4
+patch_margin_bottom = 6
+
+[node name="XPBar" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_ytdnn")
+layout_mode = 0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+
+[node name="Shop" type="Sprite2D" parent="." node_paths=PackedStringArray("purchasable_container", "progress_bar")]
+position = Vector2(120, 140)
+region_enabled = true
+region_rect = Rect2(0, 0, 216, 232)
+script = ExtResource("7_l76g6")
+purchasable_container = NodePath("GridContainer")
+purchasable_prefab = ExtResource("8_muj46")
+max_purchasables = 4
+progress_bar = NodePath("ProgressBarOutline/ProgressBar")
+refresh_time = 20.0
+metadata/_custom_type_script = "uid://b02ouy2oryjdn"
+
+[node name="GridContainer" type="GridContainer" parent="Shop"]
+offset_left = -100.0
+offset_top = -111.0
+offset_right = 100.0
+offset_bottom = 85.0
+mouse_filter = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="ProgressBarOutline" type="NinePatchRect" parent="Shop"]
+custom_minimum_size = Vector2(0, 16)
+offset_left = -104.0
+offset_top = 96.0
+offset_right = 104.0
+offset_bottom = 112.0
+texture = ExtResource("2_l70o7")
+region_rect = Rect2(276, 272, 216, 12)
+patch_margin_left = 4
+patch_margin_top = 6
+patch_margin_right = 4
+patch_margin_bottom = 6
+
+[node name="ProgressBar" type="ColorRect" parent="Shop/ProgressBarOutline"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 204.0
+offset_bottom = 12.0
+color = Color(1, 0.09411765, 0, 1)

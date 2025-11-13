@@ -1,0 +1,38 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Productivity OS"
+run/main_scene="uid://c8bhyduepdc0w"
+config/features=PackedStringArray("4.5", "GL Compatibility")
+config/icon="uid://0yqbjc57tltv"
+
+[autoload]
+
+GameManager="*res://scripts/GameManager.gd"
+GE="*res://scripts/GlobalEnums.gd"
+WindowDB="*res://scripts/WindowDB.gd"
+SceneManager="*res://scripts/SceneManager.gd"
+AudioManager="*res://scenes/audio/audio_manager.tscn"
+
+[display]
+
+window/stretch/mode="viewport"
+
+[gui]
+
+theme/custom_font="uid://bckvx4kevegrs"
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

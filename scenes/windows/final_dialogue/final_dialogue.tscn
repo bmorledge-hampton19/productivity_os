@@ -1,0 +1,99 @@
+[gd_scene load_steps=12 format=3 uid="uid://c7fbq8ttxrsvg"]
+
+[ext_resource type="Texture2D" uid="uid://btl50o40oq37g" path="res://graphics/window.png" id="1_wnqu1"]
+[ext_resource type="Script" uid="uid://dfgi22xxebbj2" path="res://scripts/OSWindow.gd" id="2_tyr3y"]
+[ext_resource type="PackedScene" uid="uid://duthw360bji3n" path="res://scenes/windows/level_up_popup.tscn" id="3_ygim1"]
+[ext_resource type="Texture2D" uid="uid://c3f16dpi4vmjx" path="res://graphics/button.png" id="4_hj6nc"]
+[ext_resource type="Script" uid="uid://byom38crqlkb4" path="res://scripts/button/FinalButton.gd" id="5_jlucb"]
+[ext_resource type="BitMap" uid="uid://dppx8nbrwdaf0" path="res://graphics/button_click_mask.png" id="6_fcerd"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y1hri"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8qbkj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_812wn"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fqhr6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_o3v7a"]
+
+[node name="OSWindow" type="NinePatchRect" node_paths=PackedStringArray("focus_region", "header", "xp_bar", "content") groups=["Window"]]
+physics_interpolation_mode = 0
+offset_left = 258.0
+offset_top = 193.0
+offset_right = 730.0
+offset_bottom = 741.0
+pivot_offset = Vector2(236, 0)
+texture = ExtResource("1_wnqu1")
+region_rect = Rect2(8, 8, 240, 240)
+patch_margin_left = 24
+patch_margin_top = 24
+patch_margin_right = 24
+patch_margin_bottom = 24
+script = ExtResource("2_tyr3y")
+focus_region = NodePath("FocusRegion")
+header = NodePath("Header")
+xp_bar = NodePath("XPBar")
+content = NodePath("FinalButton")
+upgrade_prefab = ExtResource("3_ygim1")
+id = 9999
+
+[node name="FocusRegion" type="Button" parent="."]
+layout_mode = 0
+offset_right = 472.0
+offset_bottom = 548.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_y1hri")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_8qbkj")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_812wn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_fqhr6")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_o3v7a")
+
+[node name="Header" type="Button" parent="."]
+layout_mode = 0
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 474.0
+offset_bottom = 30.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_y1hri")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_8qbkj")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_812wn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_fqhr6")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_o3v7a")
+
+[node name="XPBar" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.49747366, 0.49747366, 0.49747366, 1)
+
+[node name="FinalButton" type="Sprite2D" parent="." node_paths=PackedStringArray("button_label", "button_button")]
+position = Vector2(236, 280)
+scale = Vector2(2, 2)
+texture = ExtResource("4_hj6nc")
+region_enabled = true
+region_rect = Rect2(0, 0, 224, 256)
+script = ExtResource("5_jlucb")
+button_label = NodePath("Label")
+button_button = NodePath("ButtonButton")
+
+[node name="Label" type="Label" parent="FinalButton"]
+offset_left = -74.0
+offset_top = -49.0
+offset_right = 125.0
+offset_bottom = 63.0
+scale = Vector2(0.75, 0.75)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "DELEGATE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonButton" type="TextureButton" parent="FinalButton"]
+offset_left = -128.0
+offset_top = -128.0
+offset_right = 128.0
+offset_bottom = 128.0
+texture_click_mask = ExtResource("6_fcerd")

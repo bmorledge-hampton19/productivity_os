@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WindowData" load_steps=4 format=3 uid="uid://cbmkawgy1xgcr"]
+
+[ext_resource type="Texture2D" uid="uid://ckuslnhxfdrlb" path="res://graphics/taskbar_icons.png" id="1_gygoq"]
+[ext_resource type="Script" uid="uid://bqt602tuk5rxn" path="res://custom_resources/windows/WindowData.gd" id="2_ej4fj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p0t0y"]
+atlas = ExtResource("1_gygoq")
+region = Rect2(256, 0, 64, 64)
+
+[resource]
+script = ExtResource("2_ej4fj")
+id = 421
+category = 3
+upgrade_descriptor = "DANGER"
+tier = 2
+cost = 50.0
+required_rank = 5
+icon = SubResource("AtlasTexture_p0t0y")
+metadata/_custom_type_script = "uid://bqt602tuk5rxn"

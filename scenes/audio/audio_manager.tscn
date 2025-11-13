@@ -1,0 +1,26 @@
+[gd_scene load_steps=7 format=3 uid="uid://d37pj6jhfkrrk"]
+
+[ext_resource type="Script" uid="uid://cdkepcleducpe" path="res://scripts/audio/AudioManager.gd" id="1_f113j"]
+[ext_resource type="AudioStream" uid="uid://cotnu3ficf0fs" path="res://audio/music/two_left_socks.wav" id="2_2ccwd"]
+[ext_resource type="PackedScene" uid="uid://cqotsm4bdbn6a" path="res://scenes/audio/one_shot_audio.tscn" id="2_cfl81"]
+[ext_resource type="AudioStream" uid="uid://buo8y87e2ykli" path="res://audio/music/ElevatorMusic.wav" id="3_cfl81"]
+[ext_resource type="AudioStream" uid="uid://dke5wi7jacvrd" path="res://audio/music/Shopping w_ Paranoid.wav" id="4_85pnb"]
+
+[sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_wp3eh"]
+stream_count = 3
+stream_0 = ExtResource("2_2ccwd")
+stream_1 = ExtResource("3_cfl81")
+stream_2 = ExtResource("4_85pnb")
+
+[node name="AudioManager" type="Node2D" node_paths=PackedStringArray("musicPlayer", "soundEffectsNode")]
+script = ExtResource("1_f113j")
+musicPlayer = NodePath("AudioStreamPlayer2D")
+soundEffectsNode = NodePath("SoundEffects")
+oneShotAudioPrefab = ExtResource("2_cfl81")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = SubResource("AudioStreamPlaylist_wp3eh")
+attenuation = 1e-05
+panning_strength = 0.0
+
+[node name="SoundEffects" type="Node2D" parent="."]

@@ -1,0 +1,293 @@
+[gd_scene load_steps=20 format=3 uid="uid://k2it2eys4s5e"]
+
+[ext_resource type="Shader" uid="uid://bfj5rogaymsyb" path="res://shaders/radial_rainbow.gdshader" id="1_75f80"]
+[ext_resource type="Texture2D" uid="uid://btl50o40oq37g" path="res://graphics/window.png" id="2_m8u5x"]
+[ext_resource type="Script" uid="uid://dfgi22xxebbj2" path="res://scripts/OSWindow.gd" id="3_idjus"]
+[ext_resource type="PackedScene" uid="uid://duthw360bji3n" path="res://scenes/windows/level_up_popup.tscn" id="4_xeee8"]
+[ext_resource type="Shader" uid="uid://c6ajbhc53l37l" path="res://shaders/green_gradient.gdshader" id="5_7rand"]
+[ext_resource type="Shader" uid="uid://c87nw8d1jr1r8" path="res://shaders/rainbow_xp.gdshader" id="6_hub5e"]
+[ext_resource type="Script" uid="uid://qk6np3fwsg5x" path="res://scripts/stats/stats.gd" id="7_wshmg"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_auhf4"]
+resource_local_to_scene = true
+shader = ExtResource("1_75f80")
+shader_parameter/speed = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lwta5"]
+shader = ExtResource("5_7rand")
+shader_parameter/speed = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ytdnn"]
+resource_local_to_scene = true
+shader = ExtResource("6_hub5e")
+shader_parameter/xp = 1.0
+shader_parameter/speed = 0.25
+
+[sub_resource type="Gradient" id="Gradient_hh652"]
+colors = PackedColorArray(0.92941177, 0.8, 0, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_47qbm"]
+gradient = SubResource("Gradient_hh652")
+
+[sub_resource type="Gradient" id="Gradient_mc204"]
+colors = PackedColorArray(1, 1, 1, 0.39215687, 0.49747366, 0.49747366, 0.49747366, 0.39215687)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_alq8m"]
+gradient = SubResource("Gradient_mc204")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y1hri"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8qbkj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_812wn"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fqhr6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_o3v7a"]
+
+[node name="OSWindow" type="NinePatchRect" node_paths=PackedStringArray("focus_region", "header", "xp_bar", "content", "filling", "xp_bar_outline") groups=["Window"]]
+physics_interpolation_mode = 0
+material = SubResource("ShaderMaterial_auhf4")
+offset_left = 258.0
+offset_top = 193.0
+offset_right = 794.0
+offset_bottom = 485.0
+pivot_offset = Vector2(268, 0)
+texture = ExtResource("2_m8u5x")
+region_rect = Rect2(8, 264, 240, 240)
+patch_margin_left = 24
+patch_margin_top = 24
+patch_margin_right = 24
+patch_margin_bottom = 24
+script = ExtResource("3_idjus")
+focus_region = NodePath("FocusRegion")
+header = NodePath("Header")
+xp_bar = NodePath("XPBar")
+content = NodePath("Stats")
+filling = NodePath("Filling")
+xp_bar_outline = NodePath("XPBarOutline")
+upgrade_prefab = ExtResource("4_xeee8")
+id = 220
+
+[node name="Filling" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_lwta5")
+layout_mode = 0
+offset_left = 12.0
+offset_top = 24.0
+offset_right = 524.0
+offset_bottom = 280.0
+
+[node name="XPBarOutline" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 524.0
+offset_bottom = 20.0
+texture = ExtResource("2_m8u5x")
+region_rect = Rect2(276, 272, 216, 12)
+patch_margin_left = 4
+patch_margin_top = 6
+patch_margin_right = 4
+patch_margin_bottom = 6
+
+[node name="XPBar" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_ytdnn")
+layout_mode = 0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+
+[node name="Stats" type="Sprite2D" parent="." node_paths=PackedStringArray("employee_number", "rank_name", "value_to_company", "next_quota", "deficit_header", "deficit_amount_label", "progress_bar", "seconds_remaining")]
+position = Vector2(268, 152)
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 256)
+script = ExtResource("7_wshmg")
+employee_number = NodePath("VBoxContainer/EmployeeInfo/EmployeeNumber")
+rank_name = NodePath("VBoxContainer/EmployeeInfo/Rank")
+value_to_company = NodePath("VBoxContainer/MoneyInfo/Value/Money")
+next_quota = NodePath("VBoxContainer/MoneyInfo/Quota/Money")
+deficit_header = NodePath("VBoxContainer/MoneyInfo/Deficit/Deficit")
+deficit_amount_label = NodePath("VBoxContainer/MoneyInfo/Deficit/Money")
+progress_bar = NodePath("VBoxContainer/TimeRemaining/XPBarOutline/ColorRect")
+seconds_remaining = NodePath("VBoxContainer/TimeRemaining/Text/Seconds")
+metadata/_custom_type_script = "uid://qk6np3fwsg5x"
+
+[node name="Nameplate" type="TextureRect" parent="Stats"]
+offset_left = -256.0
+offset_top = -128.0
+offset_right = 256.0
+offset_bottom = -73.0
+mouse_filter = 2
+texture = SubResource("GradientTexture1D_47qbm")
+
+[node name="MathBackground" type="TextureRect" parent="Stats"]
+offset_left = -256.0
+offset_top = -73.0
+offset_right = 256.0
+offset_bottom = 60.0
+mouse_filter = 2
+texture = SubResource("GradientTexture1D_alq8m")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Stats"]
+offset_left = -252.0
+offset_top = -124.0
+offset_right = 252.0
+offset_bottom = 124.0
+theme_override_constants/separation = 12
+
+[node name="EmployeeInfo" type="VBoxContainer" parent="Stats/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = -12
+
+[node name="EmployeeNumber" type="Label" parent="Stats/VBoxContainer/EmployeeInfo"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "Employee 24601:"
+vertical_alignment = 1
+
+[node name="Rank" type="Label" parent="Stats/VBoxContainer/EmployeeInfo"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "Assistant to the Regional Manager"
+vertical_alignment = 1
+
+[node name="MoneyInfo" type="VBoxContainer" parent="Stats/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = -8
+
+[node name="Value" type="HBoxContainer" parent="Stats/VBoxContainer/MoneyInfo"]
+layout_mode = 2
+
+[node name="ValueToCompany" type="Label" parent="Stats/VBoxContainer/MoneyInfo/Value"]
+custom_minimum_size = Vector2(304, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "Value to Company: "
+vertical_alignment = 1
+
+[node name="Money" type="Label" parent="Stats/VBoxContainer/MoneyInfo/Value"]
+modulate = Color(0, 0, 0, 1)
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "$420.69"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Quota" type="HBoxContainer" parent="Stats/VBoxContainer/MoneyInfo"]
+layout_mode = 2
+
+[node name="NextQuota" type="Label" parent="Stats/VBoxContainer/MoneyInfo/Quota"]
+custom_minimum_size = Vector2(304, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "Next Quota: "
+vertical_alignment = 1
+
+[node name="Money" type="Label" parent="Stats/VBoxContainer/MoneyInfo/Quota"]
+modulate = Color(0, 0, 0, 1)
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "$420.69"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Deficit" type="HBoxContainer" parent="Stats/VBoxContainer/MoneyInfo"]
+layout_mode = 2
+
+[node name="Deficit" type="Label" parent="Stats/VBoxContainer/MoneyInfo/Deficit"]
+custom_minimum_size = Vector2(304, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "Deficit:"
+vertical_alignment = 1
+
+[node name="Money" type="Label" parent="Stats/VBoxContainer/MoneyInfo/Deficit"]
+modulate = Color(0, 0, 0, 1)
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "$420.69"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="Stats/VBoxContainer/MoneyInfo/Deficit/Money"]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 0
+offset_left = 80.0
+offset_top = 2.0
+offset_right = 196.0
+offset_bottom = 6.0
+color = Color(0.2159017, 0.21590173, 0.2159017, 1)
+
+[node name="TimeRemaining" type="VBoxContainer" parent="Stats/VBoxContainer"]
+layout_mode = 2
+
+[node name="Text" type="HBoxContainer" parent="Stats/VBoxContainer/TimeRemaining"]
+layout_mode = 2
+
+[node name="TimeRemaining" type="Label" parent="Stats/VBoxContainer/TimeRemaining/Text"]
+custom_minimum_size = Vector2(304, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "Time Remaining:"
+vertical_alignment = 1
+
+[node name="Seconds" type="Label" parent="Stats/VBoxContainer/TimeRemaining/Text"]
+modulate = Color(0, 0, 0, 1)
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "60.0s"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="XPBarOutline" type="NinePatchRect" parent="Stats/VBoxContainer/TimeRemaining"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+texture = ExtResource("2_m8u5x")
+region_rect = Rect2(276, 272, 216, 12)
+patch_margin_left = 4
+patch_margin_top = 6
+patch_margin_right = 4
+patch_margin_bottom = 6
+
+[node name="ColorRect" type="ColorRect" parent="Stats/VBoxContainer/TimeRemaining/XPBarOutline"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 500.0
+offset_bottom = 12.0
+color = Color(0, 1, 0, 1)
+
+[node name="FocusRegion" type="Button" parent="."]
+layout_mode = 0
+offset_right = 536.0
+offset_bottom = 292.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_y1hri")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_8qbkj")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_812wn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_fqhr6")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_o3v7a")
+
+[node name="Header" type="Button" parent="."]
+layout_mode = 0
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 538.0
+offset_bottom = 30.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_y1hri")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_8qbkj")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_812wn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_fqhr6")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_o3v7a")

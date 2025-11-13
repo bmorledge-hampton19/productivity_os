@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="WindowData" load_steps=4 format=3 uid="uid://cvrptquseox2o"]
+
+[ext_resource type="Texture2D" uid="uid://ckuslnhxfdrlb" path="res://graphics/taskbar_icons.png" id="1_d02fd"]
+[ext_resource type="Script" uid="uid://bqt602tuk5rxn" path="res://custom_resources/windows/WindowData.gd" id="2_1oi3a"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_77khy"]
+atlas = ExtResource("1_d02fd")
+region = Rect2(64, 64, 64, 64)
+
+[resource]
+script = ExtResource("2_1oi3a")
+id = 210
+category = 1
+upgrade_descriptor = "DETAIL"
+tier = 1
+required_rank = 9999
+permanent = true
+upgrades = Array[int]([220, 220])
+icon = SubResource("AtlasTexture_77khy")
+metadata/_custom_type_script = "uid://bqt602tuk5rxn"

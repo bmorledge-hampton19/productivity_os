@@ -1,0 +1,74 @@
+[gd_scene load_steps=9 format=3 uid="uid://ci2yvrca4tkf0"]
+
+[ext_resource type="Texture2D" uid="uid://ckuslnhxfdrlb" path="res://graphics/taskbar_icons.png" id="1_3dovt"]
+[ext_resource type="Script" uid="uid://0slbdbiik07g" path="res://scripts/TaskbarItem.gd" id="1_bg8dw"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m8a10"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y1hri"]
+bg_color = Color(0.16206557, 0.1620656, 0.16206554, 0.5019608)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8qbkj"]
+bg_color = Color(0.31764707, 0.31764707, 0.31764707, 0.5019608)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_812wn"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fqhr6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u0j1d"]
+atlas = ExtResource("1_3dovt")
+region = Rect2(0, 0, 64, 64)
+
+[node name="TaskbarItem" type="MarginContainer" node_paths=PackedStringArray("content_control", "button", "icon")]
+z_index = 4
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_right = 4
+script = ExtResource("1_bg8dw")
+content_control = NodePath("Control")
+button = NodePath("Control/Button")
+icon = NodePath("Control/Icon")
+
+[node name="Control" type="Control" parent="."]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Button" type="Button" parent="Control"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.062000003
+anchor_right = 1.0
+anchor_bottom = 0.93700004
+offset_top = 0.031999826
+offset_bottom = 0.03199768
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_m8a10")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_y1hri")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8qbkj")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_812wn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_fqhr6")
+
+[node name="Icon" type="TextureRect" parent="Control"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -32.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(32, 32)
+mouse_filter = 2
+texture = SubResource("AtlasTexture_u0j1d")
+expand_mode = 1
+stretch_mode = 5

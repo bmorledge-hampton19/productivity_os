@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://cqotsm4bdbn6a"]
+
+[ext_resource type="Script" uid="uid://dwguqhl2uf64u" path="res://scripts/audio/OneShotAudio.gd" id="1_n4uvp"]
+
+[node name="OneShotAudio" type="AudioStreamPlayer2D"]
+attenuation = 2.39436e-05
+panning_strength = 0.0
+script = ExtResource("1_n4uvp")

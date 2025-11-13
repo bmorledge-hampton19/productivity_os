@@ -1,0 +1,173 @@
+[gd_scene load_steps=10 format=3 uid="uid://dqlmlofuuerfb"]
+
+[ext_resource type="Script" uid="uid://cwl4syfiatw30" path="res://scripts/ProductivityOS.gd" id="1_812wn"]
+[ext_resource type="Texture2D" uid="uid://6hyhaa88ehl5" path="res://graphics/Background.png" id="1_msju8"]
+[ext_resource type="Shader" uid="uid://ctaednegpccvu" path="res://shaders/saturation_wave.gdshader" id="2_aaubx"]
+[ext_resource type="PackedScene" uid="uid://c7fbq8ttxrsvg" path="res://scenes/windows/final_dialogue/final_dialogue.tscn" id="3_5h4ai"]
+[ext_resource type="PackedScene" uid="uid://ci2yvrca4tkf0" path="res://scenes/taskbar_item.tscn" id="4_r8jym"]
+[ext_resource type="Shader" uid="uid://ngns8lh4hjke" path="res://shaders/rainbow_taskbar.gdshader" id="6_6sh1a"]
+[ext_resource type="Script" uid="uid://mrc7kh2og6h1" path="res://scripts/Taskbar.gd" id="7_8qbkj"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6sh1a"]
+shader = ExtResource("2_aaubx")
+shader_parameter/speed = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5h4ai"]
+shader = ExtResource("6_6sh1a")
+shader_parameter/speed = 0.2
+shader_parameter/active = true
+
+[node name="ProductivityOS" type="Node2D" node_paths=PackedStringArray("background1", "background2", "background3", "windows_control", "money_alert_control", "taskbar", "final_dialogue_control", "final_dialogue_background", "final_dialogue")]
+script = ExtResource("1_812wn")
+background1 = NodePath("Background1")
+background2 = NodePath("Background2")
+background3 = NodePath("Background3")
+windows_control = NodePath("Windows")
+money_alert_control = NodePath("MoneyAlerts")
+taskbar = NodePath("Taskbar")
+final_dialogue_control = NodePath("FinalDialogue")
+final_dialogue_background = NodePath("FinalDialogue/Background")
+final_dialogue = NodePath("FinalDialogue/FinalDialogue")
+
+[node name="Background1" type="ColorRect" parent="."]
+z_index = -10
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.9166399, 0.91663986, 0.9166398, 1)
+
+[node name="Label" type="Label" parent="Background1"]
+layout_mode = 0
+offset_right = 1151.0
+offset_bottom = 584.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 128
+text = "PRODUCTIVITY
+PLEASE :)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Background2" type="ColorRect" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0)
+z_index = -10
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.29000002, 1, 0.29000002, 1)
+
+[node name="Label" type="Label" parent="Background2"]
+layout_mode = 0
+offset_right = 1151.0
+offset_bottom = 584.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 128
+text = "MORE PRODUCTIVITY
+MOOOOOORE :D"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Background3" type="ColorRect" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0)
+z_index = -10
+material = SubResource("ShaderMaterial_6sh1a")
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="Label" type="Label" parent="Background3"]
+layout_mode = 0
+offset_right = 1151.0
+offset_bottom = 584.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 128
+text = "PRODUCTIVE
+OR DIE >:)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Windows" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+
+[node name="MoneyAlerts" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+
+[node name="FinalDialogue" type="Control" parent="."]
+visible = false
+z_index = 1000
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="Background" type="ColorRect" parent="FinalDialogue"]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0, 0, 0, 0.77254903)
+
+[node name="FinalDialogue" parent="FinalDialogue" instance=ExtResource("3_5h4ai")]
+visible = false
+layout_mode = 0
+offset_left = 367.0
+offset_top = 23.0
+offset_right = 839.0
+offset_bottom = 571.0
+
+[node name="Taskbar" type="Sprite2D" parent="." node_paths=PackedStringArray("background1", "background2", "background3", "taskbar_items_container")]
+z_index = 10
+position = Vector2(576, 616)
+texture = ExtResource("1_msju8")
+region_enabled = true
+region_rect = Rect2(0, 584, 1152, 64)
+script = ExtResource("7_8qbkj")
+background1 = NodePath("Background1")
+background2 = NodePath("Background2")
+background3 = NodePath("Background3")
+taskbar_items_container = NodePath("HBoxContainer")
+taskbar_item_prefab = ExtResource("4_r8jym")
+
+[node name="Background1" type="ColorRect" parent="Taskbar"]
+offset_left = -572.0
+offset_top = -28.0
+offset_right = 572.0
+offset_bottom = 28.0
+color = Color(0.60784316, 0.60784316, 0.60784316, 1)
+
+[node name="Background2" type="ColorRect" parent="Taskbar"]
+visible = false
+modulate = Color(1, 1, 1, 0)
+offset_left = -572.0
+offset_top = -28.0
+offset_right = 572.0
+offset_bottom = 28.0
+color = Color(0, 0.6, 0.110000044, 1)
+
+[node name="Background3" type="ColorRect" parent="Taskbar"]
+visible = false
+modulate = Color(1, 1, 1, 0)
+material = SubResource("ShaderMaterial_5h4ai")
+offset_left = -572.0
+offset_top = -28.0
+offset_right = 572.0
+offset_bottom = 28.0
+color = Color(0.60784316, 0.60784316, 0.60784316, 1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Taskbar"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1152.0
+offset_top = -64.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 2
+alignment = 1

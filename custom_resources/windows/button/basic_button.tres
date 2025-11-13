@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WindowData" load_steps=4 format=3 uid="uid://b85assgagqs1s"]
+
+[ext_resource type="Script" uid="uid://bqt602tuk5rxn" path="res://custom_resources/windows/WindowData.gd" id="1_gcsn7"]
+[ext_resource type="Texture2D" uid="uid://ckuslnhxfdrlb" path="res://graphics/taskbar_icons.png" id="1_knnpc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p0t0y"]
+atlas = ExtResource("1_knnpc")
+region = Rect2(0, 0, 64, 64)
+
+[resource]
+script = ExtResource("1_gcsn7")
+id = 400
+category = 3
+cost = 5.0
+required_rank = -1
+upgrades = Array[int]([410, 411])
+icon = SubResource("AtlasTexture_p0t0y")
+metadata/_custom_type_script = "uid://bqt602tuk5rxn"
